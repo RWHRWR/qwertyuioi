@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SZTUKA</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #2c3e50;
+            font-family: Arial, sans-serif;
+        }
+
+        .a4-container {
+            width: 297mm;
+            height: 210mm;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+
+        .a4-container::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                repeating-linear-gradient(90deg, transparent, transparent 50px, rgba(255,255,255,0.03) 50px, rgba(255,255,255,0.03) 51px),
+                repeating-linear-gradient(0deg, transparent, transparent 50px, rgba(255,255,255,0.03) 50px, rgba(255,255,255,0.03) 51px);
+            pointer-events: none;
+        }
+
+        .music-notes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .note {
+            position: absolute;
+            font-size: 40px;
+            opacity: 0.15;
+            color: #ff6b6b;
+        }
+
+        .soundwave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 150px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            gap: 5px;
+            padding: 0 20px;
+            box-sizing: border-box;
+        }
+
+        .bar {
+            width: 8px;
+            background: linear-gradient(to top, #ff6b6b, #4ecdc4);
+            border-radius: 10px;
+            opacity: 0.3;
+        }
+
+        .container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+
+        .graffiti-text {
+            font-size: 170px;
+            font-weight: 900;
+            letter-spacing: 25px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .top-row {
+            display: block;
+            white-space: nowrap;
+        }
+
+        .bottom-row {
+            display: block;
+            margin-top: 50px;
+        }
+
+        .letter {
+            display: inline-block;
+            color: #fff;
+            text-shadow: 
+                3px 3px 0 #ff6b6b,
+                6px 6px 0 #4ecdc4,
+                9px 9px 0 #ffe66d,
+                12px 12px 0 #a8e6cf,
+                15px 15px 20px rgba(0,0,0,0.3);
+        }
+
+        .top-row .letter:nth-child(1) {
+            transform: rotate(-2deg);
+        }
+
+        .top-row .letter:nth-child(2) {
+            transform: rotate(1deg);
+        }
+
+        .top-row .letter:nth-child(3) {
+            transform: rotate(-1deg);
+        }
+
+        .top-row .letter:nth-child(4) {
+            transform: rotate(2deg);
+        }
+
+        .top-row .letter:nth-child(5) {
+            transform: rotate(-2deg);
+        }
+
+        .bottom-row .letter {
+            transform: rotate(1deg);
+        }
+
+        .spray-dots {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+
+        .dot {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.4;
+        }
+
+        .outline {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 180px;
+            font-weight: 900;
+            letter-spacing: 15px;
+            color: transparent;
+            -webkit-text-stroke: 3px rgba(255,255,255,0.3);
+            z-index: -1;
+        }
+
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            color: #fff;
+            font-size: 30px;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="a4-container">
+        <div class="music-notes" id="musicNotes"></div>
+        <div class="soundwave" id="soundwave"></div>
+        <div class="container">
+            <div class="outline">SZTUKA</div>
+            <div class="graffiti-text">
+                <div class="top-row"><span class="letter">S</span><span class="letter">Z</span><span class="letter">T</span><span class="letter">U</span><span class="letter">K</span></div>
+                <div class="bottom-row"><span class="letter">A</span></div>
+            </div>
+            <div class="spray-dots" id="sprayDots"></div>
+            <div class="stars" id="stars"></div>
+        </div>
+    </div>
+
+    <script>
+        // Dodaj nuty muzyczne
+        const musicContainer = document.getElementById('musicNotes');
+        const notes = ['♪', '♫', '♬', '♩', '♭', '♮', '♯', '𝄞', '𝄢', '𝄐', '𝄑'];
+        const notePositions = [
+            {left: '10%', top: '15%'},
+            {left: '20%', top: '60%'},
+            {left: '80%', top: '20%'},
+            {left: '70%', top: '65%'},
+            {left: '30%', top: '30%'},
+            {left: '85%', top: '70%'},
+            {left: '15%', top: '75%'},
+            {left: '90%', top: '40%'},
+            {left: '25%', top: '45%'},
+            {left: '75%', top: '35%'},
+            {left: '12%', top: '50%'},
+            {left: '88%', top: '55%'},
+            {left: '40%', top: '20%'},
+            {left: '60%', top: '80%'},
+            {left: '35%', top: '65%'},
+            {left: '65%', top: '25%'},
+            {left: '18%', top: '35%'},
+            {left: '82%', top: '60%'},
+            {left: '50%', top: '15%'},
+            {left: '55%', top: '75%'}
+        ];
+
+        notePositions.forEach((pos) => {
+            const note = document.createElement('div');
+            note.className = 'note';
+            note.textContent = notes[Math.floor(Math.random() * notes.length)];
+            note.style.left = pos.left;
+            note.style.top = pos.top;
+            musicContainer.appendChild(note);
+        });
+
+        // Dodaj fale dźwiękowe na dole
+        const soundwaveContainer = document.getElementById('soundwave');
+        const heights = [30, 50, 70, 40, 60, 80, 45, 65, 35, 75, 55, 40, 70, 50, 60, 45, 80, 35, 65, 50, 
+                        40, 70, 55, 45, 60, 75, 50, 40, 65, 80, 45, 55, 70, 35, 60, 50, 75, 40, 65, 55,
+                        50, 60, 45, 70, 40, 80, 55, 65, 35, 75];
+        for (let i = 0; i < 50; i++) {
+            const bar = document.createElement('div');
+            bar.className = 'bar';
+            bar.style.height = heights[i] + 'px';
+            soundwaveContainer.appendChild(bar);
+        }
+
+        // Dodaj kropki spreju
+        const sprayContainer = document.getElementById('sprayDots');
+        for (let i = 0; i < 15; i++) {
+            const dot = document.createElement('div');
+            dot.className = 'dot';
+            dot.style.width = Math.random() * 10 + 5 + 'px';
+            dot.style.height = dot.style.width;
+            dot.style.left = Math.random() * 100 + '%';
+            dot.style.top = Math.random() * 100 + '%';
+            dot.style.backgroundColor = ['#ff6b6b', '#4ecdc4', '#ffe66d', '#a8e6cf'][Math.floor(Math.random() * 4)];
+            sprayContainer.appendChild(dot);
+        }
+
+        // Dodaj gwiazdki
+        const starsContainer = document.getElementById('stars');
+        const starPositions = [
+            {left: '15%', top: '20%'},
+            {left: '85%', top: '25%'},
+            {left: '10%', top: '70%'},
+            {left: '90%', top: '75%'}
+        ];
+        
+        starPositions.forEach((pos, i) => {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.textContent = '★';
+            star.style.left = pos.left;
+            star.style.top = pos.top;
+            starsContainer.appendChild(star);
+        });
+    </script>
+</body>
+</html>
